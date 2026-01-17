@@ -1,0 +1,20 @@
+packages:
+  device: !include device.yaml
+
+ddp:
+
+output:
+  - platform: esp8266_pwm
+    id: led_strip_output
+    pin:
+      number: GPIO2
+      inverted: true
+    frequency: 1000Hz
+    zero_means_zero: true
+
+light:
+  - platform: monochromatic
+    output: led_strip_output
+    name: LED Strip
+    effects:
+      - ddp
