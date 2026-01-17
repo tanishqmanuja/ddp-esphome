@@ -1,6 +1,5 @@
 esphome:
-  name: components_test
-  build_path: build/test
+  name: device
 
 esp8266:
   board: esp01_1m
@@ -8,6 +7,11 @@ esp8266:
     version: recommended
 
 logger:
+
+wifi:
+  ssid: "FOO_BAR_BAZ"
+  password: "FOO_BAR_BAZ"
+  min_auth_mode: WPA2
 
 external_components:
   - source:

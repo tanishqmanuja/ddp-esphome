@@ -4,6 +4,12 @@ from esphome.components.light.types import LightEffect
 import esphome.config_validation as cv
 from esphome.const import CONF_NAME, CONF_PORT
 
+AUTO_LOAD = ["socket"]
+DEPENDENCIES = ["network"]
+CODEOWNERS = ["@tanishqmanuja"]
+
+CONF_LUMINANCE_STRATEGY = "luminance_strategy"
+
 ddp_ns = cg.esphome_ns.namespace("ddp")
 DDPLightEffect = ddp_ns.class_("DDPLightEffect", LightEffect)
 
@@ -14,7 +20,6 @@ MONO_LUMINANCE_STRATEGIES = {
     "perceptual": MonoLuminanceStrategy.PERCEPTUAL,
 }
 
-CONF_LUMINANCE_STRATEGY = "luminance_strategy"
 CONFIG_SCHEMA = cv.All(cv.Schema({}), cv.only_with_arduino)
 
 @register_monochromatic_effect(

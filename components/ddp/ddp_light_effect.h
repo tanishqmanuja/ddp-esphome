@@ -2,7 +2,21 @@
 
 #ifdef USE_ARDUINO
 
+#ifdef USE_ESP32
+#include <WiFi.h>
+#endif
+
+#ifdef USE_ESP8266
+#include <ESP8266WiFi.h>
+#include <WiFiUdp.h>
+#endif
+
+#ifdef USE_BK72XX
+#include <WiFiUdp.h>
+#endif
+
 #include "esphome/core/component.h"
+#include "esphome/components/light/light_state.h"
 #include "esphome/components/light/light_effect.h"
 
 class UDP;
